@@ -1,5 +1,7 @@
 # Nightglow for Obsidian
 
+![Nightglow preview](./screenshots/nightglow.webp)
+
 Nightglow is an original, dark-only Obsidian theme built around deep plum-black surfaces, clear typography, luminous cyan links and headings, and restrained violet/rose accents.
 
 Its visual direction takes inspiration from **Obsidianite** by Benny Guo ([original repository](https://github.com/bennyxguo/Obsidian-Obsidianite)), whose distinctive dark palette and cyan/pink highlights are worth keeping alive. Nightglow is a fresh implementation using current Obsidian theme variables and simpler selectors; it is not an official continuation of Obsidianite.
