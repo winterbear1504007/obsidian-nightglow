@@ -1,0 +1,29 @@
+name: Attach theme files to release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "manifest.json"
+      - "theme.css"
+      - ".github/workflows/attach-release-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach-release-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Attach manifest and stylesheet to the matching release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="$(python3 -c 'import json; print(json.load(open("manifest.json", encoding="utf-8"))["version"])')"
+          gh release upload "$version" manifest.json theme.css --clobber
